@@ -54,9 +54,9 @@ window.SHAMMIM_KB = {
  "profile": {
   "name": "Shammim",
   "full_name": "",
-  "title": "Learning Designer & Developer",
+  "title": "Learning Experience Designer",
   "location": "Melbourne, VIC",
-  "availability": "Open to full-time learning design and development roles in Melbourne",
+  "availability": "Open to full-time learning experience design roles in Melbourne",
   "linkedin": "",
   "email": ""
  },
@@ -113,7 +113,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Performance problem and audience analysis, objectives mapped to the updated VEYLDF and the NQS, scenario and dialogue writing, three branching scenarios, three animated AI scenarios with captions and audio description, voice-over script for every screen, interactions, course build on a Rise-style player, two job aids, keyboard and accessibility testing",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript Rise-style player · SCORM 1.2 and 2004 · AI neural voice-over · animated vector scenes",
     "Team": "Solo, end to end.",
@@ -169,7 +169,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Analysis of the supervision risk, learning objectives, scenario writing, room floor plan and line-of-sight simulation, course build, job aid design, accessibility and functional testing",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript course template · SCORM 2004 / xAPI",
     "Team": "Solo, end to end.",
@@ -239,7 +239,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Learner analysis for older adults, outcomes for four lessons, a fading-support sequence from guided to self-directed, practice screens for the computer, video calls and scam spotting, confidence check-ins, narration scripts paced for older learners, the summary card and the build",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (custom course player) · AI voice-over · offline single-file build",
     "Team": "Solo, end to end.",
@@ -293,7 +293,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Workplace project",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Rebuilt an existing Rise 360 module as the Excel Refresher, then designed and built this Intermediate to Advanced follow-on: objectives, live practice grid, step tabs, knowledge checks, final assessment, quick reference job aid",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript course template · Rise 360 (source module) · AI voice-over",
     "Team": "Solo. Course built for the organisation’s internal staff.",
@@ -346,7 +346,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Objectives, the flawed draft and its three problems, software simulation design (RoomJournal), validation rules, course build, cheat sheet, testing",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript course template · xAPI",
     "Team": "Solo, end to end.",
@@ -416,7 +416,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Audience analysis, outcomes for five units, worked examples, live code sandboxes, five graded coding tasks with instant checks, scenario-based checks, Mei’s launch-review scenario, a 10-question final quiz, voice-over scripts, the quick reference guide, five job aids and the practice files, built on a Rise-style course template",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (Rise-style course template) · SCORM 1.2 and 2004 · AI voice-over · PDF job aids",
     "Team": "Solo, end to end.",
@@ -469,7 +469,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Mapping the ASCIA response to decisions, objectives, timed simulation design and variables, course build, quick response card, accessibility and functional testing",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript course template · xAPI",
     "Team": "Solo, end to end.",
@@ -531,7 +531,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Analysis, objectives mapped to decisions, five branching scenarios per version, full production storyboards, character voice settings, microlearning video scripts, ten job aids, course build",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript · browser speech for character voices · Word (storyboards, scripts, job aids)",
     "Team": "Solo, end to end.",
@@ -585,7 +585,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Objectives, one-patient narrative, ISBAR explorer, NEWS2 scenario, drag-and-drop handover builder with keyboard alternative, knowledge check, job aid, course build",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript course template · Word (job aid)",
     "Team": "Solo, end to end.",
@@ -654,7 +654,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Onboarding plan across 30 days, 20 screens in four stages, objectives, scenarios and dialogue (including dignity and choice in personal care), two image hotspots, sorting, flip cards, branching conversations, rubrics for buddy and supervisor check-ins, quiz and 30-day record, in-course job aids, the Dignity and Choice Card, illustrations and course build on the series template",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript course template · browser voice-over with captions and transcripts",
     "Team": "Solo, end to end.",
@@ -717,7 +717,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Needs and learner analysis, six outcomes, image hotspot, flip cards, Jordan role-play and feedback, knowledge check, reusable course template with 18 content blocks, voice-over scripts, SCORM player, case study carousel",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript · SCORM 1.2 and 2004 · AI voice-over",
     "Team": "Solo, end to end.",
@@ -773,7 +773,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Needs analysis and behaviour target, action-mapped objectives, the five-move question sequence, flip cards and sorting, the Kestrel Bay call script and branching logic with a time cost for every choice, caller audio with captions, debrief, final check, quick card, SCORM packaging",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (Rise-style course template) · audio-driven call simulation · SCORM 1.2 and 2004",
     "Team": "Solo, end to end. The plan includes SME review with dispatch operations leads and QA auditors.",
@@ -830,7 +830,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Needs analysis, the six-section Open LMS (Moodle) course blueprint, activity completion and access restrictions, the pre/post assessment model, the Level 3 supervisor checklist, the interactive explainer module and the one-page blueprint PDF",
     "Tools": "Articulate Rise 360 and Storyline (build map) · Open LMS (Moodle) blueprint · HTML, CSS and JavaScript (Rise-style course template) · SCORM 1.2 and 2004",
     "Team": "Solo, end to end. The plan includes SME review with operations, QA and L&D leads.",
@@ -885,7 +885,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Needs analysis across three agencies, the four-stage job aid and its layout, colour-blindness testing of the agency colours, METHANE practice, the Highway 9 scenario and four-frame storyboard, evaluation plan, module build and print-ready PDF",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (Rise-style course template) · job aid designed for A4 print and tablet PDF · SCORM 1.2 and 2004",
     "Team": "Solo, end to end. The plan includes SME review with police, fire and ambulance dispatch leads and QA.",
@@ -947,7 +947,7 @@ window.SHAMMIM_KB = {
    "videos": [],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Learning needs and behaviour targets, the CALM model, three branching scripts with 5 decisions and 3–4 endings each, plain-English rewrites of SME procedures, illustrated scenes, AI voice-over with transcripts, final check, evaluation plan and observation checklist, pocket guide, SCORM packaging",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (Rise-style course template) · AI voice-over · SCORM 1.2 and 2004 · production plan for Articulate 360 and Vyond",
     "Team": "Solo, end to end. The plan includes SME review with a council customer service team leader, a retail store manager and a WHS adviser."
@@ -1004,7 +1004,7 @@ window.SHAMMIM_KB = {
    "videos": [],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Performance analysis, action mapping, CCAF scenario design, the design document, the simulation build, accessibility and the evaluation plan",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS, JavaScript and Three.js · Claude Docs for the design document",
     "Team": "Solo, end to end."
@@ -1058,7 +1058,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Scenario and dialogue writing, a 16-step illustrated conversation, three choices with consequences, the debrief and private reflection prompt, optional character voices, and the build on a shared scenario engine as one page that runs offline",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (shared scenario engine) · browser speech for optional voices",
     "Team": "Solo, end to end.",
@@ -1127,7 +1127,7 @@ window.SHAMMIM_KB = {
    ],
    "ptype": "Self-initiated",
    "role": {
-    "Role": "Instructional designer & developer",
+    "Role": "Learning experience designer & developer",
     "What I did": "Learner analysis, outcomes for three modules, the Day 1 to Day 30 timeline and 30-day checklist, support roles, the journey sequencing activity, Sam’s first-fortnight scenario, knowledge checks and final quiz, voice-over scripts, glossary, illustrations and the build on the series course template",
     "Tools": "Articulate Rise 360 and Storyline (build map) · HTML, CSS and JavaScript (series course template) · SCORM 1.2 and 2004 · AI voice-over",
     "Team": "Solo, end to end.",

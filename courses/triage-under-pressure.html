@@ -1,7 +1,28 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="utf-8"><meta name="copyright" content="© 2026 Shammim. All rights reserved.">
+<meta charset="utf-8">
+<script id="shm-fresh-start">/* Each visit starts at the beginning: course progress lasts only while this tab is open. */
+(function () { try {
+  var PROGRESS = /^(ss:|rise:|vet-onboard|ecl-|dss-|ctc-|rs-reflection$)/;
+  var L = window.localStorage, S = window.sessionStorage, P = Storage.prototype,
+      g = P.getItem, s = P.setItem, r = P.removeItem, key = P.key;
+  var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  var fresh = nav.type !== 'reload' || g.call(S, 'shm-fresh') === '1';
+  r.call(S, 'shm-fresh');
+  function sweep(st, test) { var ks = []; for (var i = 0; i < st.length; i++) { var k = key.call(st, i); if (k && test(k)) ks.push(k); } ks.forEach(function (k) { r.call(st, k); }); }
+  if (fresh) {
+    sweep(L, function (k) { return PROGRESS.test(k); });          /* progress saved by earlier versions */
+    sweep(S, function (k) { return k.indexOf('shm-cp:') === 0; }); /* this tab's copy from a previous visit */
+  }
+  function routed(st, k) { return st === L && PROGRESS.test(String(k)); }
+  P.getItem = function (k) { return routed(this, k) ? g.call(S, 'shm-cp:' + k) : g.call(this, k); };
+  P.setItem = function (k, v) { return routed(this, k) ? s.call(S, 'shm-cp:' + k, v) : s.call(this, k, v); };
+  P.removeItem = function (k) { return routed(this, k) ? r.call(S, 'shm-cp:' + k) : r.call(this, k); };
+  /* Coming back with the browser's Back button can restore the old page from memory: start that fresh too */
+  addEventListener('pageshow', function (e) { if (e.persisted) { s.call(S, 'shm-fresh', '1'); location.reload(); } });
+} catch (e) {} })();</script>
+<meta name="copyright" content="© 2026 Shammim. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Triage Under Pressure</title>
 <meta name="description" content="Rise-style micro-learning for emergency call-takers: prioritise a time-critical call in the first 60 seconds. Designed by Shammim. © 2026 Shammim. All rights reserved.">

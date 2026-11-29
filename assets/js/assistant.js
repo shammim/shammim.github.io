@@ -188,12 +188,12 @@
         var wv = CASES.filter(function (c) { return c.videos && c.videos.length; });
         return { p: ['Most projects have a short narrated walkthrough, with captions built in. A few to start with:'], list: wv.map(function (c) { return '**' + c.title + ':** ' + c.videos.join(', '); }), links: wv.slice(0, 4).map(function (c) { return { l: c.title.split(':')[0], h: caseUrl(c, 'walkthrough'), i: 'play' }; }), chips: ['Show me healthcare work', 'What was her role?'] };
       }
-      case 'about': return { p: ['Shammim is a **learning designer and developer** based in **Melbourne, VIC**, with a background in **Computer Science and teaching**.', 'She designs practical, scenario-based learning for regulated work (early childhood, aged care, NDIS support, hospital nursing, clinical handover and field compliance) and software courses built on real workplace data. She builds in Articulate 360 and in hand-coded HTML, CSS and JavaScript course templates.'], links: [{ l: 'About Shammim', h: 'about.html', i: 'arrow' }, { l: 'Resume', h: 'resume.html', i: 'arrow' }], chips: ['What makes her different?', 'Show me her work', 'Which tools do you use?'] };
+      case 'about': return { p: ['Shammim is a **learning experience designer** based in **Melbourne, VIC**, with a background in **Computer Science and teaching**.', 'She designs practical, scenario-based learning for regulated work (early childhood, aged care, NDIS support, hospital nursing, clinical handover and field compliance) and software courses built on real workplace data. She builds in Articulate 360 and in hand-coded HTML, CSS and JavaScript course templates.'], links: [{ l: 'About Shammim', h: 'about.html', i: 'arrow' }, { l: 'Resume', h: 'resume.html', i: 'arrow' }], chips: ['What makes her different?', 'Show me her work', 'Which tools do you use?'] };
       case 'tools': return { p: ['Her toolkit:'], list: ['**Authoring:** Articulate 360 (Rise and Storyline), custom HTML/CSS/JavaScript course templates', '**Media:** Vyond animation, Canva job aids, AI voice-over and AI presenter video', '**Delivery:** LMS (Canvas, Moodle), SCORM 2004 and xAPI', '**Design:** ADDIE and SAM, Bloom’s taxonomy, learning UX and wireframing, WCAG 2.1 AA'], links: [{ l: 'Skills & Tools', h: 'skills.html', i: 'arrow' }], chips: ['How does she use AI?', 'Show me a software simulation', 'Design process'] };
       case 'process': return { p: ['Her process has five steps, with stakeholder touchpoints throughout:'], list: ['**Understand the challenge**: find the real performance issue', '**Map what success looks like**: actions on the job, not just answers', '**Build with intention**: storyboard, prototype and test early', '**Layer in feedback**: coaching, consequences and debriefs', '**Refine and deliver**: accessibility checks, SCORM/xAPI'], links: [{ l: 'See the process with examples', h: 'process.html', i: 'arrow' }], chips: ['Show me a walkthrough', 'Accessibility', 'Which tools do you use?'] };
-      case 'services': return { p: ['What Shammim brings to a team:'], list: ['**Instructional design:** needs analysis, objectives mapped to decisions, storyboards', '**eLearning:** modules, micro-lessons, branching scenarios and software simulations, SCORM and xAPI', '**Training and facilitation:** facilitator guides, session plans, activities and rubrics', '**Learning UX:** course templates, design systems, WCAG 2.1 AA', '**Assessment and job aids:** scenario-based checks, Kirkpatrick evaluation, one-page job aids'], links: [{ l: 'Capabilities', h: 'services.html', i: 'arrow' }, { l: 'See her work', h: 'case-studies.html', i: 'board' }], chips: ['Are you available?', 'Show me a walkthrough', 'Show me healthcare work'] };
+      case 'services': return { p: ['What Shammim brings to a team:'], list: ['**Learning experience design:** needs and learner analysis, objectives mapped to decisions, storyboards', '**eLearning:** modules, micro-lessons, branching scenarios and software simulations, SCORM and xAPI', '**Training and facilitation:** facilitator guides, session plans, activities and rubrics', '**Learning UX:** course templates, design systems, WCAG 2.1 AA', '**Assessment and job aids:** scenario-based checks, Kirkpatrick evaluation, one-page job aids'], links: [{ l: 'Capabilities', h: 'services.html', i: 'arrow' }, { l: 'See her work', h: 'case-studies.html', i: 'board' }], chips: ['Are you available?', 'Show me a walkthrough', 'Show me healthcare work'] };
       case 'kit': return { p: ['Alongside courses, Shammim designs the pieces that make training stick: facilitator guides, assessments and rubrics, job aids and quick reference cards, and microlearning video scripts.'], links: [{ l: 'Capabilities', h: 'services.html', i: 'arrow' }, { l: 'Contact Shammim', h: 'contact.html', i: 'mail' }], chips: ['Show me a walkthrough', 'Are you available?'] };
-      case 'price': return { p: ['Shammim is looking for a **full-time learning design and development role** in Melbourne, so there are no project rates here. The contact form is the best way to talk about a role.'], links: [{ l: 'Contact Shammim', h: 'contact.html', i: 'mail' }, { l: 'Resume', h: 'resume.html', i: 'arrow' }], chips: ['Are you available?', 'Show me her work'] };
+      case 'price': return { p: ['Shammim is looking for a **full-time learning experience design role** in Melbourne, so there are no project rates here. The contact form is the best way to talk about a role.'], links: [{ l: 'Contact Shammim', h: 'contact.html', i: 'mail' }, { l: 'Resume', h: 'resume.html', i: 'arrow' }], chips: ['Are you available?', 'Show me her work'] };
       case 'howwork': return { p: ['Her design process has five steps, with stakeholder touchpoints throughout:'], list: ['**Understand the challenge**: find the real performance issue', '**Map what success looks like**: actions on the job, not just answers', '**Build with intention**: storyboard, prototype and test early', '**Layer in feedback**: coaching, consequences and debriefs', '**Refine and deliver**: accessibility checks, SCORM/xAPI'], links: [{ l: 'Design process', h: 'process.html', i: 'arrow' }], chips: ['Show me a walkthrough', 'Are you available?'] };
       case 'portfolio': return listCases(CASES, 'Shammim’s ' + CASES.length + ' case studies. Each one has a narrated walkthrough and a course to try:');
       case 'interface': return { p: ['Every case study page plays a short **walkthrough video** of the course, muted with on-screen captions. A few good places to start:'], links: [{ l: 'Active Supervision', h: 'case-safeguarding-the-start.html', i: 'play' }, { l: 'Behind the Behaviour', h: 'case-behind-the-behaviour.html', i: 'play' }, { l: 'Excel', h: 'case-excel-intermediate-advanced.html', i: 'play' }], chips: ['What was her role?', 'Design process'] };
@@ -207,7 +207,7 @@
         return { p: ['Shammim doesn’t quote results she can’t back up, so the case studies show the design rather than headline figures. Each course is built to collect evidence once it’s live (SCORM and xAPI tracking, scored assessments). What the work does show:'], list: withImpact.map(function (c) { return '**' + c.title.split(':')[0] + ':** ' + c.impact.map(function (x) { return x[0] + ' ' + x[1]; }).join('; '); }), links: [{ l: 'Portfolio', h: 'case-studies.html', i: 'arrow' }], chips: ['How do you assess learning?', 'Design process'] };
       }
       case 'standards': return { p: ['Standards she has designed to include NQS 2.2.1 and the National Law, the Child Safe Principles, the updated VEYLDF and Victoria’s Child Safe Standards, ASCIA Action Plans and NQF r.136, EYLF V2.0, the Privacy Act 1988, National Asthma Council guidance, NSQHS Standard 6 and WCAG 2.1 AA.'], links: [{ l: 'See where each was applied', h: 'skills.html', i: 'arrow' }], chips: ['Show me healthcare work', 'Show me early childhood work'] };
-      case 'hire': return { p: ['Yes. Shammim is **open to full-time learning design and development roles in Melbourne**, and happy to walk you through any project in this portfolio. Choose what you’re getting in touch about on the contact form and it goes straight to her.'], links: [{ l: 'Contact Shammim', h: 'contact.html', i: 'mail' }, { l: 'Resume', h: 'resume.html', i: 'arrow' }], chips: ['What was her role?', 'Show me a walkthrough', 'Which tools do you use?'] };
+      case 'hire': return { p: ['Yes. Shammim is **open to full-time learning experience design roles in Melbourne**, and happy to walk you through any project in this portfolio. Choose what you’re getting in touch about on the contact form and it goes straight to her.'], links: [{ l: 'Contact Shammim', h: 'contact.html', i: 'mail' }, { l: 'Resume', h: 'resume.html', i: 'arrow' }], chips: ['What was her role?', 'Show me a walkthrough', 'Which tools do you use?'] };
       case 'contact': return { p: ['You can reach Shammim through the contact form. Choose what you’re getting in touch about and add a few details.'], links: [{ l: 'Open the contact form', h: 'contact.html', i: 'mail' }].concat(P.linkedin ? [{ l: 'LinkedIn', h: P.linkedin, i: 'arrow' }] : []), chips: ['Are you available?', 'Resume'] };
       case 'resume': return { p: ['Her resume snapshot is on the Resume page. For the full resume, ask through the contact form and she’ll send a copy.'], links: [{ l: 'Resume', h: 'resume.html', i: 'arrow' }, { l: 'Request a copy', h: 'contact.html', i: 'mail' }], chips: ['Are you available?', 'Which tools do you use?'] };
       case 'location': return { p: ['Shammim is based in **Melbourne, Victoria**. Her courses are built around Australian standards and regulation.'], links: [{ l: 'Contact Shammim', h: 'contact.html', i: 'mail' }], chips: ['Are you available?'] };
@@ -288,8 +288,41 @@
     setTimeout(function () { t.remove(); push({ who: 'bot', r: r }); }, delay);
   }
 
+  /* Inline chat (Home hero): same answers, its own conversation, focus stays in the panel */
+  function inlineChat(host) {
+    var ilog = host.querySelector('.ai-log'), isug = host.querySelector('.ai-suggest'), iform = host.querySelector('form'), iin = iform.querySelector('input');
+    function add(m) {
+      var d = document.createElement('div'); d.className = 'msg ' + (m.who === 'user' ? 'user' : 'bot');
+      if (m.who === 'user') d.textContent = m.text;
+      else { var r = m.r, h = ''; (r.p || []).forEach(function (p) { h += '<p>' + fmt(p) + '</p>'; });
+        if (r.list && r.list.length) h += '<ul>' + r.list.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>';
+        if (r.links && r.links.length) h += '<div class="msg-links">' + r.links.map(function (l) { return '<a href="' + esc(l.h) + '"' + (/^courses\//.test(l.h) ? ' target="_blank" rel="noopener"' : '') + '>' + svg(l.i || 'arrow') + esc(l.l) + '</a>'; }).join('') + '</div>';
+        d.innerHTML = h; }
+      ilog.appendChild(d); ilog.scrollTop = ilog.scrollHeight; return d;
+    }
+    function setChips(list, refocus) {
+      isug.innerHTML = (list || DEFAULT_CHIPS).map(function (c) { return '<button class="chip" type="button">' + esc(c) + '</button>'; }).join('');
+      if (refocus) { var f = isug.querySelector('.chip'); if (f) f.focus({ preventScroll: true }); }
+    }
+    var busy = false;
+    function iask(q, fromChip) {
+      if (busy) return; busy = true; add({ who: 'user', text: q });
+      var t = document.createElement('div'); t.className = 'msg bot typing'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>';
+      ilog.appendChild(t); ilog.scrollTop = ilog.scrollHeight;
+      var r = answer(q), delay = reduce ? 120 : 380 + Math.min(((r.p || []).join(' ').length) * 3, 700);
+      setTimeout(function () { t.remove(); add({ who: 'bot', r: r }); setChips(r.chips, fromChip); busy = false; }, delay);
+    }
+    isug.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) iask(c.textContent, true); });
+    iform.addEventListener('submit', function (e) { e.preventDefault(); var v = iin.value.trim(); if (v) { iin.value = ''; iask(v, false); } });
+    // The floating launcher would repeat this panel, so hide it while the panel is on screen
+    if ('IntersectionObserver' in window && launcher) {
+      new IntersectionObserver(function (es) { es.forEach(function (en) { launcher.classList.toggle('ai-launch-off', en.isIntersecting && panel.hidden); }); }, { threshold: 0.25 }).observe(host);
+    }
+  }
+
   function init() {
     build();
+    document.querySelectorAll('[data-ai-inline]').forEach(inlineChat);
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ask]'); if (!b) return;
       e.preventDefault(); open(b.getAttribute('data-ask') || '');

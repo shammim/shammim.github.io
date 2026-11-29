@@ -970,3 +970,23 @@ html { scroll-behavior: smooth; }
 .csp-video figcaption svg { width: 16px; height: 16px; flex: none; }
 .filters .chip span { opacity: 1; color: var(--muted); }
 .filters .chip[aria-pressed="true"] span { color: var(--brand-ink); }
+/* Wattle Room Sandbox scenario views on the Active Supervision case page */
+.csp-scen{margin-top:clamp(20px,3vw,36px)}
+.csp-scen-lead{max-width:70ch;color:var(--ink-2);margin:0 0 16px}
+.csp-scen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.csp-scen-grid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);min-width:0}
+.csp-scen-grid img{display:block;width:100%;height:auto}
+.csp-scen-grid figcaption{padding:10px 14px 14px;font-size:var(--fs-sm);color:var(--ink-2);line-height:1.5}
+.csp-scen-grid figcaption b{display:block;color:var(--ink);margin-bottom:4px}
+@media (max-width:820px){.csp-scen-grid{grid-template-columns:1fr}}
+/* Home hero: live assistant panel beside the headline */
+.hero-grid.has-chat{align-items:start}
+@media (min-width:900px){.hero-grid.has-chat{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.hero-chat{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-2,0 18px 40px -24px rgba(15,23,42,.35));overflow:hidden}
+.hero-chat .ai-head h2{margin:0;font:900 1rem/1.2 var(--font-display)}
+.hero-chat .ai-log{flex:none;height:clamp(260px,40vh,380px);overflow-y:auto}
+.hero-chat .ai-log:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.hero-chat .ai-suggest{flex-wrap:wrap;overflow:visible;padding-top:2px}
+.hero-chat .ai-foot{margin:0;padding:0 14px 12px;font-size:12px;color:var(--muted);background:var(--surface)}
+.ai-launch.ai-launch-off{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media (max-width:899px){.hero-chat .ai-log{height:260px}}
