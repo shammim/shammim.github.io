@@ -247,6 +247,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:480px}
 .callout.warn{background:var(--coral-tint);border-color:var(--coral-line)}
 .callout.warn .ico{background:var(--white);color:var(--coral)} .callout.warn .eyebrow{color:var(--coral)}
 .callout.tip .ico{background:var(--mint-tint);color:var(--mint)} .callout.tip .eyebrow{color:var(--mint)}
+.callout.done{background:var(--mint-tint);border-color:var(--mint-line);color:var(--text)}
+.callout.done .ico{background:var(--white);color:var(--mint)}
+.callout.done .eyebrow{color:var(--mint)}
 .callout.key{background:var(--ink);border-color:var(--ink);color:var(--ink-muted)}
 .callout.key h3,.callout.key strong{color:var(--ink-text)}
 .callout.key .ico{background:var(--ink-hi);color:#000} .callout.key .eyebrow{color:var(--ink-hi)}
@@ -893,6 +896,7 @@ window.COURSE_BLOCKS = (window.COURSE_BLOCKS || []).concat(function (E) {
       if (!r || !conf) return h('p', { class: 'lead' }, 'Complete the simulation in the Activity lesson to see your results.');
       const rows = conf.rows(r);
       return h('div', { class: 'res-wrap' }, h('p', { class: 'lead', html: conf.lead(r) }),
+        conf.summary ? h('div', { role: 'note', class: 'callout done' }, h('div', { class: 'ico' }, ic('check')), h('div', null, h('span', { class: 'eyebrow' }, conf.summaryLabel || 'Result'), h('p', { style: 'margin:0', html: conf.summary(r) }))) : null,
         h('div', null, h('div', { class: 'blk-head' }, h('h2', null, conf.heading)),
           h('div', { class: 'res' }, rows.map(([l, ok, e]) => h('div', { class: 'res-i ' + (ok ? 'ok' : 'no') }, h('span', { class: 'res-ic' }, ic(ok ? 'check' : 'x'), h('span', { class: 'sr' }, ok ? 'Met: ' : 'Not met: ')), h('b', null, l), h('em', null, e))))),
         conf.note && conf.note(r) ? h('div', { class: 'callout warn', role: 'note' }, h('div', { class: 'ico' }, ic('alert')), h('p', null, conf.note(r))) : null);
@@ -953,6 +957,8 @@ window.COURSE_BLOCKS = (window.COURSE_BLOCKS || []).concat(function (E) {
   window.SIM_RESULTS = window.SIM_RESULTS || {};
   window.SIM_RESULTS.sv = {
     lead: r => 'You held active supervision through the transition in <b>' + r.attempts + '</b> attempt' + (r.attempts > 1 ? 's' : '') + '.',
+    summaryLabel: 'Quiz result',
+    summary: r => (r.A || r.B ? 'On your final attempt, you stayed' : 'You stayed') + ' compliant with active supervision through the transition: you <b>stayed in the room</b>, used <b>team communication</b>, gave a <b>clear handover</b> and followed the <b>Scan, Pivot and Handover</b> protocol.',
     heading: 'Your path',
     rows: r => [
       ['Stayed in the room', !r.A, r.A ? 'Left the room on an attempt' : 'Never left the room'],
@@ -977,7 +983,7 @@ window.COURSE_BLOCKS = (window.COURSE_BLOCKS || []).concat(function (E) {
       const kids = KIDS.map(k => h('span', { class: 'fp-kid', title: k.n, 'aria-hidden': 'true' }, k.n[0]));
       const samEm = h('em', { hidden: true }, 'Overwhelmed');
       const sam = h('span', { class: 'fp-ed sam', 'aria-hidden': 'true' }, 'Sam', samEm), you = h('span', { class: 'fp-ed you', 'aria-hidden': 'true' }, 'You');
-      const el = h('div', { class: 'fp', role: 'img', 'aria-label': 'Floor plan of the toddler room, playground prep area, kitchen and hallway' },
+      const el = h('div', { class: 'fp', role: opts && opts.hot ? 'group' : 'img', 'aria-label': 'Floor plan of the toddler room, playground prep area, kitchen and hallway' },
         z('fp-hall', 'Hallway'), room, prep, z('fp-kit', 'Kitchen'),
         h('div', { class: 'fp-door', style: { top: '24%', height: '24%' } }), h('div', { class: 'fp-door', style: { top: '76%', height: '14%' } }), gate,
         h('div', { class: 'fp-f', style: { left: '12%', top: '3%', width: '17%', height: '8%' } }, 'Bottle refill'), shelf,
@@ -1046,7 +1052,7 @@ window.COURSE_BLOCKS = (window.COURSE_BLOCKS || []).concat(function (E) {
         const inSight = () => st.phase === 'A' && st.step >= 1 ? 0 : st.phase === 'B' ? 3 : st.phase === 'C' && st.step >= 2 ? 8 : 5;
         function upHud() {
           const s = st.secs; rc(clk, '11:' + String(30 + Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') + ' AM', st.phase === 'A' && st.step >= 1 && st.step < 3 ? h('b', { class: 'sv-tl' }, 'TIME-LAPSE') : null);
-          const n = inSight(); sight.className = 'sv-pill' + (n === 8 ? ' ok' : n <= 3 ? ' bad' : ' warn'); sight.setAttribute('aria-label', n + ' of 8 children in line of sight'); rc(sight, 'In sight ', h('b', null, n + '/8'));
+          const n = inSight(); sight.className = 'sv-pill' + (n === 8 ? ' ok' : n <= 3 ? ' bad' : ' warn'); rc(sight, h('span', { 'aria-hidden': 'true' }, 'In sight ', h('b', null, n + '/8')), h('span', { class: 'sr-only' }, n + ' of 8 children in line of sight'));
           const r = ratioV(); ratio.className = 'sv-pill' + (r === '1:4' ? ' ok' : ' bad'); rc(ratio, 'In the room ', h('b', null, r));
           nb.style.width = (st.noise * 100) + '%'; nm.setAttribute('aria-valuenow', Math.round(st.noise * 100));
         }
@@ -1134,7 +1140,7 @@ window.COURSE_BLOCKS = (window.COURSE_BLOCKS || []).concat(function (E) {
 window.COURSE = {
   id: 'ss-ecec-safeguarding-v1', org: 'Shammim', series: 'ECEC Induction · Child Safety',
   title: 'Active Supervision: Safeguarding the Start', lock: true,
-  footnote: 'NQS 2.2.1, 2.2.3 · Child Safe Principles 5 & 8 · WCAG 2.1 AA',
+  footnote: 'NQS 2.2.1, 2.2.3 · Child Safe Principles 5 & 8 · WCAG 2.2 AA',
   cover: {
     eyebrow: 'Induction and supervision',
     lede: 'Transitions are the riskiest minutes in a toddler room. Children are moving, doors are open and adults are distracted by routines. Today is the first day you’re counted in ratio.',
@@ -1168,8 +1174,9 @@ window.COURSE = {
       { type: 'simSv', required: true }
     ] }] },
     { id: 'm4', kicker: 'Lesson 4', title: 'Results', blurb: 'Your supervision job aid', screens: [{ id: 'results', title: 'Your supervision job aid', min: 3, blocks: [
-      { type: 'simResults', key: 'sbx' },
+      { type: 'callout', variant: 'done', label: 'Well done', text: 'You made the choices that keep you compliant with **NQS Element 2.2.1: Supervision** in three workplace scenarios: **morning play**, the **transition to outdoor play** and **pick-up time**.' },
       { type: 'simResults', key: 'sv' },
+      { type: 'lead', text: 'Now download your **Active Supervision Transition Job Aid** to use in your future practice.' },
       { type: 'jobAidFile', doc: 'sv', unlock: 'sv', file: 'Active Supervision Job Aid.html', short: 'job aid', thumb: ['Active Supervision', 'Transition Job Aid'],
         kick: 'Job aid · post at the room door', title: 'Active Supervision Transition Job Aid',
         desc: 'The Scan, Pivot and Handover protocol, ratio quick reference, where to stand during transitions, a handover script, and your never-leave rules.' }
@@ -1189,14 +1196,66 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
    ratio changes announced as they happen.
    Animation (WCAG 2.2): Pause/Resume on the run and the replay, colour changes held for at least 0.4 s so nothing
    flashes, an in-course 'Play the room animation' switch (off by default with reduced motion), and 0.5x / 1x speed.
+   Settings (ratio, out-of-sight limit, run length, feedback, rules, completion signal) are in one block below.
    Plugs into the SS Learning Design engine as window.SIMS.sandbox (block: { type: 'sim', name: 'sandbox' }). */
 (function () {
   'use strict';
   var G = typeof window !== 'undefined' ? window : globalThis;
 
+  /* ==================================================================================================================
+     SETTINGS: everything a learning designer may need to change without touching the simulation code.
+     Change a value here, save, and the sandbox, its feedback and 'The rules behind this sandbox' all update together.
+     ================================================================================================================== */
+  var SETTINGS = {
+    /* Ratio. One educator for every N children in the room (Regulation 123: 1:4 for children from birth to 24 months).
+       Educators who step out of the room don't count (Regulation 122). */
+    childrenPerEducator: 4,
+    ratioAgeBand: 'children from birth to 24 months',
+
+    /* A round is passed when no child is out of everyone's sight for longer than this (seconds of room time). */
+    outOfSightLimit: 3,
+
+    /* Length of each run (seconds of room time). The on-screen play-through always takes about 12 seconds. */
+    runSeconds: 60,
+
+    /* Feedback shown when an educator leaves the room. {n} = the number of children left with one educator. */
+    leftRoomText: 'Sam was alone with {n} children while you were away. That’s not adequate supervision (National Law s.165), and you didn’t count in ratio (Reg 122).',
+
+    /* The five habits shown when the sandbox is complete. */
+    habits: [
+      'Stand with your back to a wall, facing into the room.',
+      'Spread out. Two educators in one spot share one blind spot.',
+      'In a transition, stand side-on where two areas meet.',
+      'Keep your eyes up. Paperwork and greetings shouldn’t turn your back on the room.',
+      'Never leave the room to fetch something. Ask for it to come to you.'
+    ],
+
+    /* 'The rules behind this sandbox' accordion under the sandbox. **bold** is allowed.
+       {perEd} {ageBand} {gap} {run} are filled in from the values above. Set rulesPanel: null to hide it. */
+    rulesPanel: {
+      heading: 'The rules behind this sandbox',
+      intro: 'The same rules the sandbox uses to judge each round.',
+      items: [
+        { title: 'How each round is judged', text: 'A round is passed when every child stays in sight of at least one educator for the whole {run} seconds, with **no child out of sight for more than {gap} seconds**, and there are enough educators in the room for the ratio. Low furniture, like the craft table, doesn’t block your view. Walls, the cubby house and a shut door do, and an educator facing a wall can’t see behind them.' },
+        { title: 'Ratio: National Law s.169, Regulations 122 and 123', text: 'The room needs **one educator for every {perEd} children** (1:{perEd} for {ageBand}). Under Regulation 122 you only count in ratio while you’re working directly with children, so stepping into the hallway or the kitchen takes you out of ratio.' },
+        { title: 'Adequate supervision: National Law s.165', text: 'Meeting ratio isn’t enough on its own. Section 165 makes it an offence to inadequately supervise children. Active supervision means you can see, hear and quickly reach every child, and you position yourself to do so.' },
+        { title: 'Releasing a child: Regulation 99', text: 'A child leaves only with a parent or an authorised nominee. Greet families side-on, with your back to the wall, so you can still see the room.' }
+      ]
+    },
+
+    /* Completion signal, sent once all three rounds are held.
+       - Storyline: sets this True/False variable on the Storyline player when the sandbox runs in a web object.
+         In Storyline, add the trigger 'Complete course when SandboxComplete changes' (if it is equal to True).
+       - Host page: posts { type: message, complete: true, tries: [..] } to the page that embeds the sandbox.
+       - SCORM: reports passed/completed to the LMS, only when the sandbox runs on its own (not inside a course
+         that already reports, and not inside Storyline, which reports for itself). */
+    completion: { storylineVariable: 'SandboxComplete', message: 'wattle-sandbox-complete', targetOrigin: '*', scormWhenStandalone: true }
+  };
+  function fill(t, v) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }); }
+
   /* ------------------------------------------------------------------ room geometry
      Units: 160 wide x 110 high, the floor plan's 16:11 shape, so angles and distances are true. */
-  var W = 160, H = 110, DT = 0.5, DUR = 60, GAP_OK = 3, PLAY_MS = 12000;
+  var W = 160, H = 110, DT = 0.5, DUR = SETTINGS.runSeconds, GAP_OK = SETTINGS.outOfSightLimit, PLAY_MS = 12000, PER_ED = SETTINGS.childrenPerEducator;
   var CUBBY = [26, 60, 42, 78];
   var WALLS = [
     [11.2, 0, 11.2, 44], [11.2, 61.6, 11.2, 110],      /* hallway wall; the gap is a low safety gate you can see over */
@@ -1321,7 +1380,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
   }
   function ratio(R, eds) {
     var n = eds.filter(function (e) { return !e.s.out; }).length, N = R.kids.length;
-    return { ok: n > 0 && N <= 4 * n, alone: n === 1 ? N : 0, label: 'In the room 1:' + (n > 0 && N <= 4 * n ? 4 : n ? Math.ceil(N / n) : N) };
+    return { ok: n > 0 && N <= PER_ED * n, alone: n === 1 ? N : 0, label: 'In the room 1:' + (n > 0 && N <= PER_ED * n ? PER_ED : n ? Math.ceil(N / n) : N) };
   }
   function look(R, eds, kid, p) {
     var walls = wallsFor(R), why = null, mine = null, rank = { wall: 1, back: 2, cubby: 3 }, by = {}, seen = !!kid.with;
@@ -1351,7 +1410,8 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
       });
     }
     var breach = eds.some(function (e) { return e.s.out; });
-    var met = !breach && Object.keys(gaps).every(function (k) { return gaps[k].longest <= GAP_OK; });
+    var inRatio = ratio(R, eds).ok;
+    var met = !breach && inRatio && Object.keys(gaps).every(function (k) { return gaps[k].longest <= GAP_OK; });
     var N = R.kids.length, cover = frames.reduce(function (a, f) { return a + f.inSight; }, 0) / (frames.length * N);
     var worst = 0; frames.forEach(function (f, j) { if (f.inSight < frames[worst].inSight) worst = j; });
     return { frames: frames, gaps: gaps, met: met, breach: breach, cover: cover, worst: worst, eds: eds, ratio: ratio(R, eds) };
@@ -1369,8 +1429,38 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
   }
 
   G.SSLD_SANDBOX = { ROUNDS: ROUNDS, simulate: simulate, viewPoly: viewPoly, frameAt: frameAt, educators: educators, ratio: ratio, spotOf: spotOf, zoneOf: zoneOf,
-    GAP_OK: GAP_OK, W: W, H: H, DT: DT, DUR: DUR, PLAY_MS: PLAY_MS, CUBBY: CUBBY, WALLS: WALLS, PREP_DOOR: PREP_DOOR, LOW: LOW, NAMES: NAMES };
+    SETTINGS: SETTINGS, GAP_OK: GAP_OK, W: W, H: H, DT: DT, DUR: DUR, PLAY_MS: PLAY_MS, CUBBY: CUBBY, WALLS: WALLS, PREP_DOOR: PREP_DOOR, LOW: LOW, NAMES: NAMES };
   if (typeof document === 'undefined') return;
+
+  /* ------------------------------------------------------------------ completion signal (see SETTINGS.completion) */
+  function findScorm() {
+    var w = G;
+    for (var n = 0; w && n < 10; n++) {
+      try { if (w.API_1484_11) return { v: 2004, a: w.API_1484_11 }; if (w.API) return { v: 12, a: w.API }; } catch (e) { return null; }
+      if (w.parent === w) break; w = w.parent;
+    }
+    try { if (G.opener && G.opener.API_1484_11) return { v: 2004, a: G.opener.API_1484_11 }; if (G.opener && G.opener.API) return { v: 12, a: G.opener.API }; } catch (e) {}
+    return null;
+  }
+  function signalComplete(tries) {
+    var C = SETTINGS.completion || {}, sent = [];
+    if (C.storylineVariable) try { /* Storyline web object: the player lives in a parent window */
+      for (var w = G, n = 0; w && n < 6; n++) {
+        if (typeof w.GetPlayer === 'function') { w.GetPlayer().SetVar(C.storylineVariable, true); sent.push('storyline'); break; }
+        if (w.parent === w) break; w = w.parent;
+      }
+    } catch (e) {}
+    if (C.message) try { if (G.parent && G.parent !== G) { G.parent.postMessage({ type: C.message, complete: true, tries: tries }, C.targetOrigin || '*'); sent.push('message'); } } catch (e) {}
+    if (C.scormWhenStandalone && !G.COURSE && sent.indexOf('storyline') < 0) try {
+      var s = findScorm();
+      if (s && s.v === 2004) { s.a.Initialize(''); s.a.SetValue('cmi.completion_status', 'completed'); s.a.SetValue('cmi.success_status', 'passed'); s.a.Commit(''); sent.push('scorm2004'); }
+      else if (s) { s.a.LMSInitialize(''); s.a.LMSSetValue('cmi.core.lesson_status', 'passed'); s.a.LMSCommit(''); sent.push('scorm12'); }
+    } catch (e) {}
+    G.SSLD_SANDBOX.lastSignal = sent;
+    try { G.dispatchEvent(new CustomEvent('wattlesandboxcomplete', { detail: { tries: tries, sent: sent } })); } catch (e) {}
+    return sent;
+  }
+  G.SSLD_SANDBOX.signalComplete = signalComplete;
 
   /* ------------------------------------------------------------------ styles */
   var CSS = '' +
@@ -1478,6 +1568,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
     '.sbx-host .sim.sbx-fit .sim-stage{position:static;min-height:0;overflow:hidden}' +
     '.sbx-planwrap{display:flex;flex-direction:column;gap:6px;min-width:0}' +
     '.sbx-swipe{display:none}' +
+    '.sbx-rulesbox{margin-top:28px}.sbx-rulesbox .acc-a{padding:0 20px 18px}.sbx-rulesbox h3{margin:0 0 4px}.sbx-rulesbox>.sub{margin:0 0 12px;color:var(--muted)}.sbx-rulesbox .acc-a p{margin:0}' +
     '.sbx-listenrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px}' +
     '.sbx-listen{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--accent);background:var(--white);color:var(--accent);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}' +
     '.sbx-listen[aria-pressed=true]{background:var(--accent);color:var(--on-accent,#fff)}.sbx-listen:focus-visible{outline:3px solid var(--accent);outline-offset:2px}' +
@@ -1657,6 +1748,23 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
     var body = h('div', { class: 'sim-body' }, [swipe, leftCol, stage]);
     frame.appendChild(body);
     host.appendChild(frame);
+
+    /* 'The rules behind this sandbox': collapsed panels under the sandbox, written from SETTINGS */
+    function rulesPanel() {
+      var P = SETTINGS.rulesPanel; if (!P || !P.items || !P.items.length) return null;
+      var v = { perEd: PER_ED, ageBand: SETTINGS.ratioAgeBand, gap: GAP_OK, run: DUR };
+      function rich(t) { var out = []; fill(t, v).split(/\*\*/).forEach(function (x, i) { if (x) out.push(i % 2 ? h('b', null, x) : document.createTextNode(x)); }); return out; }
+      var acc = h('div', { class: 'acc' });
+      P.items.forEach(function (it, i) {
+        var id = 'sbx-rule-' + i, item = h('div', { class: 'acc-item' });
+        var ans = h('div', { class: 'acc-a', id: id, hidden: true }, h('p', null, rich(it.text)));
+        var btn = h('button', { class: 'acc-q', type: 'button', 'aria-expanded': 'false', 'aria-controls': id }, [h('span', { class: 'st' }, fill(it.title, v)), ic('chev')]);
+        btn.addEventListener('click', function () { var open = btn.getAttribute('aria-expanded') !== 'true'; btn.setAttribute('aria-expanded', String(open)); ans.hidden = !open; item.classList.toggle('open', open); });
+        item.appendChild(btn); item.appendChild(ans); acc.appendChild(item);
+      });
+      return h('section', { class: 'sbx-rulesbox', 'aria-labelledby': 'sbx-rules-h' }, [h('h3', { id: 'sbx-rules-h' }, P.heading), P.intro ? h('p', { class: 'sub' }, P.intro) : null, acc].filter(Boolean));
+    }
+    var rulesBox = rulesPanel(); if (rulesBox) host.appendChild(rulesBox);
     function scroller(el) { var e = el.parentElement; while (e && e !== document.body) { var o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.clientHeight > 0) return e; e = e.parentElement; } return null; }
     function fitHeight() {
       var sc = scroller(frame), vh = sc ? sc.clientHeight : (G.innerHeight || 700);
@@ -1962,7 +2070,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
       panel.appendChild(S.chosen);
       panel.appendChild(grid);
       panel.appendChild(h('ol', { class: 'sbx-key', 'aria-hidden': 'true' }, r.spots.map(function (s, i) { return h('li', null, [h('span', { class: 'sbx-n' }, String(i + 1)), s.label]); })));
-      panel.appendChild(h('p', { class: 'sub sbx-hint', style: 'font-size:13px;margin:0' }, 'Shaded areas on the floor plan show what each educator can see. Choose a spot here, or select a numbered circle on the floor plan, to preview it. Then run 60 seconds of room time.'));
+      panel.appendChild(h('p', { class: 'sub sbx-hint', style: 'font-size:13px;margin:0' }, 'Shaded areas on the floor plan show what each educator can see. Choose a spot here, or select a numbered circle on the floor plan, to preview it. Then run ' + DUR + ' seconds of room time.'));
       var nb = h('input', { type: 'checkbox', checked: S.narrate ? true : null });
       nb.addEventListener('change', function () { S.narrate = nb.checked; });
       var ab = h('input', { type: 'checkbox', checked: S.anim ? true : null });
@@ -1976,7 +2084,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
       ab.addEventListener('change', function () { S.anim = ab.checked; savePref('sbx-anim', ab.checked ? 'on' : 'off'); spFs.hidden = !S.anim; nbl.hidden = !S.anim; });
       var nbl = h('label', { class: 'sbx-annc' }, [nb, h('span', null, 'Announce changes during the run (for screen readers)')]); nbl.hidden = !S.anim;
       panel.appendChild(h('div', { class: 'sbx-play' }, [h('label', null, [ab, h('span', null, 'Play the room animation (turn off to go straight to the result)')]), spFs, nbl]));
-      var run = h('button', { class: 'btn', type: 'button', 'aria-disabled': allPlaced() ? null : 'true' }, [ic('play', 'sm'), 'Run 60 seconds']);
+      var run = h('button', { class: 'btn', type: 'button', 'aria-disabled': allPlaced() ? null : 'true' }, [ic('play', 'sm'), 'Run ' + DUR + ' seconds']);
       S.runBtn = run;
       run.addEventListener('click', function () { if (!allPlaced()) { say(r.place.length > 1 ? 'Choose a spot for you and for Sam first.' : 'Choose a spot first.'); return; } start(); });
       panel.appendChild(h('div', { class: 'sbx-runbar' }, run));
@@ -2007,7 +2115,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
         pzLabel();
       });
       S.pzLabel = pzLabel;
-      add(panel, [dots(), h('span', { class: 'sim-tag' }, 'Running'), h('h3', null, 'Watching the room…'), h('p', null, 'The children move for 60 seconds of room time. Watch the In sight count and the dashed circles.'), h('div', { class: 'sbx-actions' }, [pz, skip])]);
+      add(panel, [dots(), h('span', { class: 'sim-tag' }, 'Running'), h('h3', null, 'Watching the room…'), h('p', null, 'The children move for ' + DUR + ' seconds of room time. Watch the In sight count and the dashed circles.'), h('div', { class: 'sbx-actions' }, [pz, skip])]);
       skip.focus({ preventScroll: true });
       /* bring the whole sandbox into view so the 3D room and floor plan are both visible while it plays */
       var tb = frame.getBoundingClientRect().top; if (tb < 0 || tb > 120) frame.scrollIntoView({ block: 'start', behavior: (G.matchMedia && G.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
@@ -2018,7 +2126,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
       drawEds(); replayBox.innerHTML = '';
       S.events = eventsOf(S.sim);
       var first = S.sim.breach ? ' You are out of the room, so Sam is alone with ' + (S.sim.ratio.alone || R().kids.length) + ' children.' : '';
-      say('Running 60 seconds of room time.' + first + (S.narrate && S.anim ? ' Changes will be announced.' : ''));
+      say('Running ' + DUR + ' seconds of room time.' + first + (S.narrate && S.anim ? ' Changes will be announced.' : ''));
       if (!S.anim) { result(); return; }
       renderRunning();
       var n = S.sim.frames.length, ei = 0, queue = [], lastSay = null;
@@ -2080,7 +2188,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
         againLabel();
       });
       replayBox.innerHTML = '';
-      add(replayBox, [h('div', { class: 'sbx-replay' }, [h('label', { for: inp.id }, ['Replay the 60 seconds', out]), inp,
+      add(replayBox, [h('div', { class: 'sbx-replay' }, [h('label', { for: inp.id }, ['Replay the ' + DUR + ' seconds', out]), inp,
         h('p', { class: 'sub', style: 'font-size:12.5px;margin:0' }, sim.met ? 'Drag to replay. Every child stayed in sight.' : 'Showing the moment the fewest children were in sight. Drag to replay.'), jumps, again])]);
       upd();
     }
@@ -2090,10 +2198,10 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
       drawEds(); buildReplay();
       panel.innerHTML = '';
       var out = r.kids.map(function (k) { return { k: k.k, g: sim.gaps[k.k] }; }).filter(function (o) { return o.g.total > 0; }).sort(function (a, b) { return b.g.total - a.g.total; });
-      var title = sim.breach ? 'You left the room' : sim.met ? 'Every child stayed in sight' : out.length === 1 ? 'One child slipped out of sight' : out.length + ' children slipped out of sight';
+      var title = sim.breach ? 'You left the room' : !sim.ratio.ok ? 'Not enough educators for ' + r.kids.length + ' children' : sim.met ? 'Every child stayed in sight' : out.length === 1 ? 'One child slipped out of sight' : out.length + ' children slipped out of sight';
       var hd = h('h3', { tabindex: '-1' }, title);
       add(panel, [dots(), h('span', { class: 'sim-tag ' + (sim.met ? 'green' : 'red') }, sim.met ? 'Room covered' : 'Not yet'), hd,
-        h('p', null, [h('span', { class: 'sbx-big' }, Math.round(sim.cover * 100) + '%'), ' of child-time in sight over 60 seconds.' + (sim.breach ? ' Sam was alone with ' + (sim.ratio.alone || r.kids.length) + ' children while you were away. That’s not adequate supervision (National Law s.165), and you didn’t count in ratio (Reg 122).' : '')])]);
+        h('p', null, [h('span', { class: 'sbx-big' }, Math.round(sim.cover * 100) + '%'), ' of child-time in sight over ' + DUR + ' seconds.' + (sim.breach ? ' ' + fill(SETTINGS.leftRoomText, { n: sim.ratio.alone || r.kids.length }) : '')])]);
       if (out.length) panel.appendChild(h('ul', { class: 'sbx-gaps' }, out.map(function (o) {
         var kid = { x: 0, y: 0 }; var fr = sim.frames[Math.round(o.g.from / DT)]; fr.kids.forEach(function (k) { if (k.k === o.k) kid = k; });
         return h('li', null, [h('b', null, NAMES[o.k]), ': out of sight for ' + Math.min(DUR, Math.round(o.g.total)) + ' s, mostly ' + whyText(o.g.why, kid) + (o.g.longest >= DUR ? ' (the whole time).' : ' (longest gap ' + mmss(o.g.from) + '–' + mmss(Math.min(DUR, o.g.to + DT)) + ').')]);
@@ -2102,7 +2210,7 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
       var tl = [h('li', null, h('button', { class: 'sbx-tl', type: 'button', 'data-i': '0' }, '0:00 Start: ' + sim.frames[0].inSight + ' of ' + sim.frames[0].kids.length + ' children in sight.' + (sim.breach ? ' You are out of the room, so Sam is alone with ' + (sim.ratio.alone || r.kids.length) + ' children.' : '')))]
         .concat(evs.filter(function (e) { return e.t > 0 || e.out; }).map(function (e) { return h('li', null, h('button', { class: 'sbx-tl', type: 'button', 'data-i': String(Math.round(e.t / DT)) }, eventText(e))); }))
         .concat([h('li', null, h('button', { class: 'sbx-tl', type: 'button', 'data-i': String(sim.frames.length - 1) }, mmss(DUR) + ' End: ' + last.inSight + ' of ' + last.kids.length + ' children in sight.'))]);
-      var tlBox = h('details', { class: 'sbx-tlbox' }, [h('summary', null, 'Timeline of the 60 seconds (' + evs.length + (evs.length === 1 ? ' change' : ' changes') + ')'),
+      var tlBox = h('details', { class: 'sbx-tlbox' }, [h('summary', null, 'Timeline of the ' + DUR + ' seconds (' + evs.length + (evs.length === 1 ? ' change' : ' changes') + ')'),
         h('p', { class: 'sub', style: 'font-size:13px' }, 'Select a moment to jump the replay there.'), h('ol', { class: 'sbx-tlist' }, tl)]);
       tlBox.addEventListener('click', function (ev) { var b = ev.target.closest('.sbx-tl'); if (b && S.jump) S.jump(+b.getAttribute('data-i'), true); });
       panel.appendChild(tlBox);
@@ -2134,17 +2242,12 @@ window.SSLD_SANDBOX_SCENES = {"base": "data:image/webp;base64,UklGRnroAABXRUJQVl
     function done() {
       S.phase = 'done'; panel.innerHTML = ''; S.opts = null;
       var hd = h('h3', { tabindex: '-1' }, 'You held the room in all three rounds');
-      add(panel, [dots(), h('span', { class: 'sim-tag green' }, 'Sandbox complete'), hd, h('p', null, 'Take these five habits onto the floor:'),
-        h('ol', { class: 'sbx-rules' }, [
-          'Stand with your back to a wall, facing into the room.',
-          'Spread out. Two educators in one spot share one blind spot.',
-          'In a transition, stand side-on where two areas meet.',
-          'Keep your eyes up. Paperwork and greetings shouldn’t turn your back on the room.',
-          'Never leave the room to fetch something. Ask for it to come to you.'
-        ].map(function (t) { return h('li', null, t); })),
+      add(panel, [dots(), h('span', { class: 'sim-tag green' }, 'Sandbox complete'), hd, h('p', null, 'Take these ' + (['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][SETTINGS.habits.length] || SETTINGS.habits.length) + ' habits onto the floor:'),
+        h('ol', { class: 'sbx-rules' }, SETTINGS.habits.map(function (t) { return h('li', null, t); })),
         h('p', { class: 'sub', style: 'font-size:14px' }, 'Tries: ' + S.att.map(function (a, i) { return ROUNDS[i].title + ' ' + a; }).join(' · ') + '. Next is the Quiz. Pass it to unlock your job aid in Lesson 4.')]);
       hd.focus(); say('Sandbox complete. Next is the Quiz.');
       api.pass({ a: S.att.slice() });
+      signalComplete(S.att.slice());
     }
 
     var prior = api.result && api.result();
@@ -2430,7 +2533,7 @@ window.SIM_RESULTS.sbx = {
     h('div', { class: 'prose' }, b.kicker ? h('span', { class: 'eyebrow' }, b.kicker) : null, b.heading ? h('h2', null, b.heading) : null, b.html ? h('div', { class: 'prose', html: b.html }) : null, b.text ? md(b.text) : null, b.bullets ? h('ul', null, b.bullets.map(x => md(x, 'li'))) : null));
   B.iconCards = b => h('div', null, head(b), h('div', { class: 'cols' }, b.cards.map((c, i) => h('div', { class: 'icard fam-' + (c.fam || ['accent', 'mint', 'coral'][i % 3]) }, h('div', { class: 'ico' }, ic(c.icon)), h('h3', null, c.title), md(c.text)))));
   B.table = b => h('div', null, head(b), h('div', { class: 'tbl-wrap', tabindex: '0', role: 'region', 'aria-label': b.heading || 'Table' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, b.cols.map(c => h('th', { scope: 'col' }, c)))), h('tbody', null, b.rows.map(r => h('tr', null, r.map(c => h('td', { html: inl(c) }))))))));
-  B.callout = b => { const v = b.variant || 'note'; const icn = { tip: 'bulb', key: 'target', warn: 'alert', note: 'info' }[v]; return h('div', { role: 'note', class: 'callout ' + v }, h('div', { class: 'ico' }, ic(icn)), h('div', null, b.label ? h('span', { class: 'eyebrow' }, b.label) : null, b.title ? h('h3', null, b.title) : null, b.html ? h('div', { class: 'prose', html: b.html }) : md(b.text))); };
+  B.callout = b => { const v = b.variant || 'note'; const icn = { tip: 'bulb', key: 'target', warn: 'alert', note: 'info', done: 'check' }[v]; return h('div', { role: 'note', class: 'callout ' + v }, h('div', { class: 'ico' }, ic(icn)), h('div', null, b.label ? h('span', { class: 'eyebrow' }, b.label) : null, b.title ? h('h3', null, b.title) : null, b.html ? h('div', { class: 'prose', html: b.html }) : md(b.text))); };
   B.numList = b => h('div', null, head(b), h('ol', { class: 'numlist' }, b.items.map((it, i) => h('li', null, h('span', { class: 'n' }, i + 1), h('span', null, h('b', null, typeof it === 'string' ? it : it.title), it.text ? h('span', null, ' · ', h('span', { html: inl(it.text) })) : null)))));
   B.doDont = b => h('div', null, head(b), h('div', { class: 'dd' }, h('div', { class: 'do' }, h('h3', null, ic('check'), b.doTitle || 'Do'), h('ul', null, b.dos.map(x => md(x, 'li')))), h('div', { class: 'dont' }, h('h3', null, ic('x'), b.dontTitle || 'Don’t'), h('ul', null, b.donts.map(x => md(x, 'li'))))));
 
